@@ -497,8 +497,47 @@
         .cv-content {
             max-width: 900px; /* Adjust max-width as needed */
             width: 90%;
-            margin-top: 4rem; /* Add some space below the title */
+            margin-top: 2rem; /* Add some space below the tabs */
             text-align: left; /* Align CV text to the left */
+        }
+        .cv-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .cv-tab {
+            background-color: transparent;
+            color: #aaaaaa;
+            border: 1px solid #333333;
+            padding: 0.6rem 1.4rem;
+            border-radius: 3px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .cv-tab:hover {
+            color: #ffffff;
+            border-color: #ff4081;
+        }
+        .cv-tab.active {
+            background-color: #ff4081;
+            border-color: #ff4081;
+            color: #ffffff;
+            font-weight: 500;
+        }
+        .cv-panel {
+            display: none;
+        }
+        .cv-panel.active {
+            display: block;
+        }
+        .cv-panel > h4:first-child {
+            margin-top: 0;
         }
         .cv-content h4 { /* Styling for CV subheadings */
             font-size: 1.5rem;
@@ -553,7 +592,7 @@
         }
 
         /* Override padding and bullet for specific non-list paragraphs */
-        .cv-content > p:first-of-type, /* Summary paragraph */
+        .cv-panel > p:first-of-type, /* Summary paragraph */
         .cv-work-item > p:first-of-type, /* Role description */
         .cv-content .cv-skills p, /* Skills paragraphs */
         .cv-content h4 + p /* Education paragraph */
@@ -563,7 +602,7 @@
             font-size: 1.05rem; /* Restore default font size */
             color: #e0e0e0; /* Restore default color */
         }
-        .cv-content > p:first-of-type::before,
+        .cv-panel > p:first-of-type::before,
         .cv-work-item > p:first-of-type::before,
         .cv-content .cv-skills p::before,
         .cv-content h4 + p::before
@@ -589,6 +628,16 @@
             color: #ffffff; /* White color for emphasis */
             margin-bottom: 0.25rem;
             font-size: 1.15rem; /* Slightly larger font size */
+        }
+        .cv-content a {
+            color: #ffffff;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 64, 129, 0.7);
+            transition: color 0.3s, border-color 0.3s;
+        }
+        .cv-content a:hover {
+            color: #ff4081;
+            border-color: #ff4081;
         }
         .cv-work-item span { /* Dates */
            display: block;
@@ -782,7 +831,7 @@
                  left: 0.4em;
              }
              /* Override for specific non-list paragraphs */
-             .cv-content > p:first-of-type,
+             .cv-panel > p:first-of-type,
              .cv-work-item > p:first-of-type,
              .cv-content .cv-skills p,
              .cv-content h4 + p
@@ -956,11 +1005,112 @@
         <div class="section-title-wrapper">
             <h2 class="section-title" data-en="CV" data-ko="CV">CV</h2>
         </div>
+        <div class="cv-tabs" role="tablist" aria-label="CV sections">
+            <button type="button" class="cv-tab active" role="tab" id="cv-tab-artist" aria-selected="true" aria-controls="cv-panel-artist" data-tab="artist" data-en="Artist CV" data-ko="작가 이력">작가 이력</button>
+            <button type="button" class="cv-tab" role="tab" id="cv-tab-career" aria-selected="false" aria-controls="cv-panel-career" data-tab="career" data-en="Tech &amp; Career" data-ko="기술 · 경력">기술 · 경력</button>
+        </div>
         <div class="cv-content">
-            <h4><span data-en="Summary" data-ko="Summary">Summary</span></h4>
-            <p data-en="I have built data infrastructure and fostered a data-driven culture to create organizations where data flows seamlessly. Starting my career as a developer, I have gained experience as a Data Analyst/Engineer/Scientist, Data Team Lead, and CTO, handling large volumes of data across diverse domains. Currently, as the AI Creative Director at JYP Entertainment, I am leading AI-driven new business initiatives and R&D." data-ko="데이터가 흐르는 조직을 만들기 위해 데이터 인프라, 데이터로 일하는 문화를 만들어왔습니다. 개발자로 커리어를 시작해 데이터 분석가/엔지니어/사이언티스트, 데이터팀 리드와 CTO를 경험하며 다양한 도메인에서 대량의 데이터를 다뤄왔습니다. 현재는 JYP의 AI Creative Director로서 AI신사업과 R&D를 리딩하고 있습니다.">데이터가 흐르는 조직을 만들기 위해 데이터 인프라, 데이터로 일하는 문화를 만들어왔습니다. 개발자로 커리어를 시작해 데이터 분석가/엔지니어/사이언티스트, 데이터팀 리드와 CTO를 경험하며 다양한 도메인에서 대량의 데이터를 다뤄왔습니다. 현재는 JYP의 AI Creative Director로서 AI신사업과 R&D를 리딩하고 있습니다.</p>
+            <div class="cv-panel active" id="cv-panel-artist" role="tabpanel" aria-labelledby="cv-tab-artist">
+                <h4><span data-en="Profile" data-ko="활동 요약">활동 요약</span></h4>
+                <p data-en="Active as a media artist working with data and AI since 2017, with 20+ group exhibitions, a solo exhibition at Seoul City Hall, 10+ sound performances, 3 residencies, 2 media art awards, 1 finalist recognition, and 1 permanent collection." data-ko="2017년부터 데이터와 AI를 다루는 미디어 아티스트로 활동하며 20여 건 이상의 그룹전과 서울시청 개인전, 10여 건 이상의 사운드 퍼포먼스, 3건의 레지던시, 미디어아트 수상 2건·파이널리스트 1건, 작품 영구 소장 1건의 이력을 쌓았습니다.">2017년부터 데이터와 AI를 다루는 미디어 아티스트로 활동하며 20여 건 이상의 그룹전과 서울시청 개인전, 10여 건 이상의 사운드 퍼포먼스, 3건의 레지던시, 미디어아트 수상 2건·파이널리스트 1건, 작품 영구 소장 1건의 이력을 쌓았습니다.</p>
 
-            <h4><span data-en="Work Experience" data-ko="Work experience">Work experience</span></h4>
+                <h4><span data-en="Exhibitions" data-ko="전시">전시</span></h4>
+                <div class="cv-list-art">
+                    <p data-en="2024, Solo Exhibition (<a href='https://seoul-lim.kr/2024/minjejeon/' target='_blank' rel='noopener noreferrer'>Seoul-Lim</a>), Seoul City Hall Main Building Lobby, Seoul" data-ko="2024, 개인전 (<a href='https://seoul-lim.kr/2024/minjejeon/' target='_blank' rel='noopener noreferrer'>서울림</a>), 서울시청 본관 1층 로비, 서울">2024, 개인전 (<a href="https://seoul-lim.kr/2024/minjejeon/" target="_blank" rel="noopener noreferrer">서울림</a>), 서울시청 본관 1층 로비, 서울</p>
+                    <p data-en="2024, 《Shining City, Dark Ecstasy》, Seoul Museum of Art (SeMA), Seoul" data-ko="2024, 《빛나는 도시, 어두운 황홀경》, 서울시립미술관, 서울">2024, 《빛나는 도시, 어두운 황홀경》, 서울시립미술관, 서울</p>
+                    <p data-en="2024, 《FuturaCanvas》, Cave House, Seoul" data-ko="2024, 《FuturaCanvas》, 케이브하우스, 서울">2024, 《FuturaCanvas》, 케이브하우스, 서울</p>
+                    <p data-en="2023, 《TABULA RASA》, Mullae Art Space, Seoul" data-ko="2023, 《깨끗한 석판》, 문래예술공장, 서울">2023, 《깨끗한 석판》, 문래예술공장, 서울</p>
+                    <p data-en="2022, 《Artience Daejeon》, Daejeon Artist House, Daejeon" data-ko="2022, 《아티언스 대전》, 대전예술가의집, 대전">2022, 《아티언스 대전》, 대전예술가의집, 대전</p>
+                    <p data-en="2022, 《Urban Resonance》, National Museum of Modern and Contemporary Art (MMCA), Cheongju" data-ko="2022, 《도시공명》, 국립현대미술관, 청주">2022, 《도시공명》, 국립현대미술관, 청주</p>
+                    <p data-en="2022, 《Noise Walk》, Seoul City Hall Sound Gallery, Seoul" data-ko="2022, 《소음산책》, 서울시청 소리갤러리, 서울">2022, 《소음산책》, 서울시청 소리갤러리, 서울</p>
+                    <p data-en="2021, 《Museum Evolves》, Yangpyeong Art Museum, Gyeonggi-do" data-ko="2021, 《미술관은 진화한다》, 양평군립미술관, 경기도">2021, 《미술관은 진화한다》, 양평군립미술관, 경기도</p>
+                    <p data-en="2021, 《Refrigerator Illusion》, Asia Culture Center (ACC), Gwangju" data-ko="2021, 《냉장고 환상》, 국립아시아문화전당, 광주">2021, 《냉장고 환상》, 국립아시아문화전당, 광주</p>
+                    <p data-en="2021, 《Urban Regeneration Device #2: Radiophonic Orchestration》, Space TYPE, Seoul" data-ko="2021, 《도시재생장치#2 : Radiophonic Orchestration》, 공간TYPE, 서울">2021, 《도시재생장치#2 : Radiophonic Orchestration》, 공간TYPE, 서울</p>
+                    <p data-en="2020, 《ASEAN Street Food: Hororok Chapchap Omulomul》, ASEAN Culture House, Busan" data-ko="2020, 《아세안 거리음식 : 호로록 챱챱 오물오물》, 아세안문화원, 부산">2020, 《아세안 거리음식 : 호로록 챱챱 오물오물》, 아세안문화원, 부산</p>
+                    <p data-en="2020, 《Follow, Flow, Feed》, Arko Art Center, Seoul" data-ko="2020, 《내가 사는 피드》, 아르코미술관, 서울">2020, 《내가 사는 피드》, 아르코미술관, 서울</p>
+                    <p data-en="2019, 《#HackingFood》, Asia Culture Center (ACC), Gwangju" data-ko="2019, 《#해킹푸드》, 국립아시아문화전당, 광주">2019, 《#해킹푸드》, 국립아시아문화전당, 광주</p>
+                    <p data-en="2019, 《ACT festival Food Hack》, Asia Culture Center (ACC), Gwangju" data-ko="2019, 《ACT festival Food Hack》, 국립아시아문화전당, 광주">2019, 《ACT festival Food Hack》, 국립아시아문화전당, 광주</p>
+                    <p data-en="2019, 《web-retro》 Seoul Museum of Art Buk-Seoul Museum of Art, Seoul, Participated as a web art restoration programmer" data-ko="2019, 《web-retro》 서울시립 북서울미술관, 서울, 웹아트 복원 프로그래머로 참여">2019, 《web-retro》 서울시립 북서울미술관, 서울, 웹아트 복원 프로그래머로 참여</p>
+                    <p data-en="2018, 《Gwangju Media Art Festival: Algorithm Society》, Asia Culture Center (ACC), Gwangju" data-ko="2018, 《광주 미디어아트 페스티벌 : 알고리즘 소사이어티》, 국립아시아문화전당, 광주">2018, 《광주 미디어아트 페스티벌 : 알고리즘 소사이어티》, 국립아시아문화전당, 광주</p>
+                    <p data-en="2018, 《A.I.MAGINE》, Urban Data Science Lab, Seoul" data-ko="2018, 《A.I.MAGINE》, 도시데이터사이언스연구소, 서울">2018, 《A.I.MAGINE》, 도시데이터사이언스연구소, 서울</p>
+                    <p data-en="2018, 《Play, This Creative Imagine, Play》, Korea Creative Content Agency, Seoul" data-ko="2018, 《놀이, 이토록 창의로운 Imagine, Play》, 콘텐츠진흥원, 서울">2018, 《놀이, 이토록 창의로운 Imagine, Play》, 콘텐츠진흥원, 서울</p>
+                    <p data-en="2017, 《Neotopia: Data and Humanity》, Art Center Nabi Tajakmadang, Seoul" data-ko="2017, 《Neotopia: Data and Humanity》, 아트센터 나비 타작마당, 서울">2017, 《Neotopia: Data and Humanity》, 아트센터 나비 타작마당, 서울</p>
+                    <p data-en="2017, 《Things to Hear Before Sound》, NCGallery, Gyeonggi-do" data-ko="2017, 《소리가 나기 전에 들을 것》, NCGallery, 경기도">2017, 《소리가 나기 전에 들을 것》, NCGallery, 경기도</p>
+                    <p data-en="2015, 《AfreecaTV Broadcasting Data Visualization》, COEX, Seoul" data-ko="2015, 《AfreecaTV Broadcasting Data Visualization》, COEX, 서울">2015, 《AfreecaTV Broadcasting Data Visualization》, COEX, 서울</p>
+                </div>
+
+                <h4><span data-en="Performances" data-ko="공연">공연</span></h4>
+                <div class="cv-list-art">
+                    <p data-en="2025, 《Radiophonic Orchestration: Moving Fugue》 (Team Triad), Guui Water Intake Station, Seoul" data-ko="2025, 《Radiophonic Orchestration: Moving Fugue》 (Team Triad), 구의취수장, 서울">2025, 《Radiophonic Orchestration: Moving Fugue》 (Team Triad), 구의취수장, 서울</p>
+                    <p data-en="2022, 《Radio Shower》, Windmill, Seoul" data-ko="2022, 《Radio Shower》, 윈드밀, 서울">2022, 《Radio Shower》, 윈드밀, 서울</p>
+                    <p data-en="2020, 《Site-Specific Performance Project》, Incheon Art Platform, Incheon" data-ko="2020, 《장소특정형 공연 프로젝트》, 인천아트플랫폼, 인천">2020, 《장소특정형 공연 프로젝트》, 인천아트플랫폼, 인천</p>
+                    <p data-en="2020, 《Open Media Art Festival》, Oil Tank Culture Park, Seoul" data-ko="2020, 《Open Media Art Festival》, 문화비축기지, 서울">2020, 《Open Media Art Festival》, 문화비축기지, 서울</p>
+                    <p data-en="2020, 《United Movement: Our Sound, Our Era's Movement》, Kim Swoo Geun Foundation Underground Theater, Seoul" data-ko="2020, 《연합운동 聯合運動: 우리 소리, 우리 시대의 몸짓》, 김수근 문화재단 지하극장, 서울">2020, 《연합운동 聯合運動: 우리 소리, 우리 시대의 몸짓》, 김수근 문화재단 지하극장, 서울</p>
+                    <p data-en="2020, 《B39 PRECTX SHOWCASE》, Bucheon Art Bunker B39, Gyeonggi-do" data-ko="2020, 《B39 PRECTX SHOWCASE》, 부천아트벙커, 경기도">2020, 《B39 PRECTX SHOWCASE》, 부천아트벙커, 경기도</p>
+                    <p data-en="2020, 《Real Time Art》, Post Territory Ujeongguk, Seoul" data-ko="2020, 《Real Time Art》, 탈영역우정국, 서울">2020, 《Real Time Art》, 탈영역우정국, 서울</p>
+                    <p data-en="2019, 《Data Pulse : Incheon》, Incheon Art Platform, Incheon" data-ko="2019, 《Data Pulse : Incheon》, 인천아트플랫폼, 인천">2019, 《Data Pulse : Incheon》, 인천아트플랫폼, 인천</p>
+                    <p data-en="2018, 《A.I.MAGINE》, Urban Data Science Lab, Seoul" data-ko="2018, 《A.I.MAGINE》, 도시데이터사이언스연구소, 서울">2018, 《A.I.MAGINE》, 도시데이터사이언스연구소, 서울</p>
+                    <p data-en="2018, 《zer01ne day creator camp》, zer01ne, Seoul" data-ko="2018, 《zer01ne day creator camp》, zer01ne, 서울">2018, 《zer01ne day creator camp》, zer01ne, 서울</p>
+                    <p data-en="2018, 《Seoul International Digital Festival》, DDP, Seoul" data-ko="2018, 《Seoul International Digital Festival》, DDP, 서울">2018, 《Seoul International Digital Festival》, DDP, 서울</p>
+                    <p data-en="2017, 《DigiLog 2016 4Q chosun》, Alley Sound, Seoul" data-ko="2017, 《DigiLog 2016 4Q chosun》, Alley Sound, 서울">2017, 《DigiLog 2016 4Q chosun》, Alley Sound, 서울</p>
+                </div>
+
+                <h4><span data-en="Residencies" data-ko="레지던시">레지던시</span></h4>
+                <div class="cv-list-art">
+                    <p data-en="2021-2022, Daejeon Artience" data-ko="2021~2022, 대전아티언스">2021~2022, 대전아티언스</p>
+                    <p data-en="2019, Incheon Art Platform 10th Cohort" data-ko="2019, 인천아트플랫폼 10기">2019, 인천아트플랫폼 10기</p>
+                    <p data-en="2019, Asia Culture Center (ACC) First Half" data-ko="2019, 국립아시아문화전당(ACC) 상반기">2019, 국립아시아문화전당(ACC) 상반기</p>
+                    <p data-en="2018, Art Center Nabi - Creative Mentoring Program for Young Professionals" data-ko="2018, Art Center Nabi - Creative Mentoring Program for Young Professionals">2018, Art Center Nabi - Creative Mentoring Program for Young Professionals</p>
+                </div>
+
+                <h4><span data-en="Awards &amp; Recognition" data-ko="수상 및 선정">수상 및 선정</span></h4>
+                <div class="cv-list-art">
+                    <p data-en="2026, Nam June Paik Cultural Foundation Media Art Competition, Finalist" data-ko="2026, 백남준문화재단 Media Art Competition, 파이널리스트">2026, 백남준문화재단 Media Art Competition, 파이널리스트</p>
+                    <p data-en="2024, Seoul City Hall Soul Lounge Media Art Competition, First Place (Solo Exhibition Award)" data-ko="2024, 서울시청 소울라운지 미디어아트 공모전, 1위 (개인전 개최)">2024, 서울시청 소울라운지 미디어아트 공모전, 1위 (개인전 개최)</p>
+                    <p data-en="2024, Hyundai Motor Chung Mong-Koo Foundation ONSO MEDIA CONTEST, Honorable Mention" data-ko="2024, 현대차 정몽구 재단 ONSO MEDIA CONTEST, 입선">2024, 현대차 정몽구 재단 ONSO MEDIA CONTEST, 입선</p>
+                </div>
+
+                <h4><span data-en="Collections" data-ko="소장">소장</span></h4>
+                <div class="cv-list-art">
+                    <p data-en="2020, Seoul Youth Arts Center (SAPY) Collection" data-ko="2020, 청년예술청(SAPY) 작품 소장">2020, 청년예술청(SAPY) 작품 소장</p>
+                </div>
+
+                <h4><span data-en="Composition" data-ko="작곡">작곡</span></h4>
+                <div class="cv-list-art">
+                    <p data-en="2018, Seo Hyun-suk 《Lost Voyage》 documentary insert music - 《The Musical Score of City : Jongno》" data-ko="2018, 서현석 《잃어버린 항해》 다큐멘터리 삽입 음악 중 《The Musical Score of City : Jongno》">2018, 서현석 《잃어버린 항해》 다큐멘터리 삽입 음악 중 《The Musical Score of City : Jongno》</p>
+                    <p data-en="2017, Seo Hyun-suk 《Fantasy City》 documentary insert music - 《neoplasia》" data-ko="2017, 서현석 《환상도시》 다큐멘터리 삽입 음악 중 《neoplasia》">2017, 서현석 《환상도시》 다큐멘터리 삽입 음악 중 《neoplasia》</p>
+                </div>
+
+                <h4><span data-en="Education" data-ko="학력">학력</span></h4>
+                <p data-en="Soongsil University, BS in Computer Science, 2008 - 2015" data-ko="숭실대학교, 컴퓨터학부 학사, 2008 - 2015">숭실대학교, 컴퓨터학부 학사, 2008 - 2015</p>
+            </div>
+
+            <div class="cv-panel" id="cv-panel-career" role="tabpanel" aria-labelledby="cv-tab-career" hidden>
+            <h4><span data-en="Summary" data-ko="요약">요약</span></h4>
+            <p data-en="I have built data infrastructure and fostered a data-driven culture to create organizations where data flows seamlessly. Starting my career as a developer, I worked as a Data Analyst/Engineer/Scientist, Data Team Lead, CTO, and AI Creative Director at JYP Entertainment, leading AI-driven new business initiatives and R&D. Active as a media artist working with data and AI since 2017, I currently work as an independent consultant at Unfold-ing—providing corporate AI training, AX consulting, and coaching—and as a freelance AI Safety Bug Bounty Hunter for Anthropic." data-ko="데이터가 흐르는 조직을 만들기 위해 데이터 인프라와 데이터로 일하는 문화를 만들어왔습니다. 개발자로 커리어를 시작해 데이터 분석가/엔지니어/사이언티스트, 데이터팀 리드, CTO를 거쳐 JYP Entertainment의 AI Creative Director로서 AI 신사업과 R&D를 이끌었습니다. 2017년부터 데이터와 AI를 다루는 미디어 아티스트로 활동하고 있으며, 현재는 언폴딩(unfold-ing)의 독립 컨설턴트로 기업·기관의 AI 교육과 AX 컨설팅·코칭을 진행하고, Anthropic의 AI Safety Bug Bounty Hunter(프리랜서)로도 활동하고 있습니다.">데이터가 흐르는 조직을 만들기 위해 데이터 인프라와 데이터로 일하는 문화를 만들어왔습니다. 개발자로 커리어를 시작해 데이터 분석가/엔지니어/사이언티스트, 데이터팀 리드, CTO를 거쳐 JYP Entertainment의 AI Creative Director로서 AI 신사업과 R&D를 이끌었습니다. 2017년부터 데이터와 AI를 다루는 미디어 아티스트로 활동하고 있으며, 현재는 언폴딩(unfold-ing)의 독립 컨설턴트로 기업·기관의 AI 교육과 AX 컨설팅·코칭을 진행하고, Anthropic의 AI Safety Bug Bounty Hunter(프리랜서)로도 활동하고 있습니다.</p>
+
+            <h4><span data-en="Work Experience" data-ko="경력">경력</span></h4>
+            <div class="cv-work-item">
+                <strong data-en="AI Safety Bug Bounty Hunter, Anthropic" data-ko="AI Safety Bug Bounty Hunter, Anthropic">AI Safety Bug Bounty Hunter, Anthropic</strong>
+                <span data-en="2025-05 - Present (Freelance)" data-ko="2025-05 - 현재 (프리랜서)">2025-05 - 현재 (프리랜서)</span>
+                <p data-en="[Adversarial testing and vulnerability reporting for unreleased AI models]" data-ko="[미공개 AI 모델 적대적 테스팅 및 보안 취약점 리포팅]">[미공개 AI 모델 적대적 테스팅 및 보안 취약점 리포팅]</p>
+                <div class="cv-list-work">
+                    <p data-en="Conduct adversarial testing (red-teaming and jailbreak testing) on unreleased LLMs to identify and report security vulnerabilities." data-ko="미공개 LLM에 대한 적대적 테스팅(레드티밍·탈옥 테스트)으로 보안 취약점을 발굴하고 보고">미공개 LLM에 대한 적대적 테스팅(레드티밍·탈옥 테스트)으로 보안 취약점을 발굴하고 보고</p>
+                </div>
+            </div>
+            <div class="cv-work-item">
+                <strong data-en="Independent Consultant, <a href='https://unfold-ing.com' target='_blank' rel='noopener noreferrer'>Unfold-ing</a>" data-ko="독립 컨설턴트, <a href='https://unfold-ing.com' target='_blank' rel='noopener noreferrer'>언폴딩(unfold-ing)</a>">독립 컨설턴트, <a href="https://unfold-ing.com" target="_blank" rel="noopener noreferrer">언폴딩(unfold-ing)</a></strong>
+                <span data-en="2025-05 - Present (Independent)" data-ko="2025-05 - 현재 (개인사업자)">2025-05 - 현재 (개인사업자)</span>
+                <p data-en="[Corporate AI training, AX consulting, technical advisory, and coaching]" data-ko="[기업·기관 AI 교육, AX 컨설팅, 기술 자문 및 개인·조직 코칭]">[기업·기관 AI 교육, AX 컨설팅, 기술 자문 및 개인·조직 코칭]</p>
+                <div class="cv-list-work">
+                    <p data-en="Analyzed workflows of an in-house lawyer on 3o3's legal team and provided AI training and coaching, enabling the lawyer to build and adopt custom workflow automations." data-ko="삼쩜삼 사내 법무팀 변호사의 실제 업무를 분석하고 교육·코칭을 진행해, 변호사가 자기 업무용 AI 자동화를 직접 만들어 쓰기 시작하도록 지원">삼쩜삼 사내 법무팀 변호사의 실제 업무를 분석하고 교육·코칭을 진행해, 변호사가 자기 업무용 AI 자동화를 직접 만들어 쓰기 시작하도록 지원</p>
+                    <p data-en="Designed and delivered hands-on AI workshops and coaching for organizations including Pearl Abyss (non-IT departments), Toss Phi Institute of Design (co-designed AI lecture and workshop for designers), and Brothers Keeper (~10 hours of company-wide AI workshops and group coaching)." data-ko="펄어비스 비IT 부서, 토스 Phi Design Institute(운영진과 공동 설계한 예비·현업 디자이너 대상 AI 강연 및 워크숍), 브라더스키퍼(총 10시간가량 전사 AI 워크숍 및 그룹 코칭) 등 다양한 기업·기관의 실무 AI 워크숍과 코칭 수행">펄어비스 비IT 부서, 토스 Phi Design Institute(운영진과 공동 설계한 예비·현업 디자이너 대상 AI 강연 및 워크숍), 브라더스키퍼(총 10시간가량 전사 AI 워크숍 및 그룹 코칭) 등 다양한 기업·기관의 실무 AI 워크숍과 코칭 수행</p>
+                    <p data-en="Provided AI new business technical feasibility reviews, organizational AI culture and workflow coaching, and business/hiring process advisory for startup founders, executives, and CTOs." data-ko="스타트업 대표·임원·CTO 대상으로 AI 신사업 기술 타당성 검토, AI 활용 문화·시스템 코칭, 비즈니스 및 채용 프로세스 개선 자문 제공">스타트업 대표·임원·CTO 대상으로 AI 신사업 기술 타당성 검토, AI 활용 문화·시스템 코칭, 비즈니스 및 채용 프로세스 개선 자문 제공</p>
+                    <p data-en="Supported 6 social enterprises and non-profits through a NAVER Connect Foundation program via AI training, workshops, consulting, and 1:1 coaching so practitioners could build tools for their own work." data-ko="네이버 커넥트재단 주관 프로그램에서 사회적기업·비영리단체 6곳의 AI 활용 교육, 워크숍, 컨설팅 및 개인 코칭 진행 (현장 실무자가 필요한 도구를 직접 만들도록 지원)">네이버 커넥트재단 주관 프로그램에서 사회적기업·비영리단체 6곳의 AI 활용 교육, 워크숍, 컨설팅 및 개인 코칭 진행 (현장 실무자가 필요한 도구를 직접 만들도록 지원)</p>
+                    <p data-en="Participated as an AI technical mentor in the SK hynix × Microsoft AI for Impact program, interviewing a Deaf webtoon artist and co-developing an AI creative tool that the artist later used to run workshops for other Deaf creators." data-ko="SK하이닉스 × Microsoft 사회공헌 프로그램 AI for Impact에 AI 기술 멘토로 참여, 농인 웹툰 작가를 인터뷰하고 AI 창작 도구를 함께 개발해 다른 농인 작가 대상 워크숍 진행까지 지원">SK하이닉스 × Microsoft 사회공헌 프로그램 AI for Impact에 AI 기술 멘토로 참여, 농인 웹툰 작가를 인터뷰하고 AI 창작 도구를 함께 개발해 다른 농인 작가 대상 워크숍 진행까지 지원</p>
+                    <p data-en="Conducted 300+ hours of individual and organizational coaching and mentoring with 60+ people since 2018 (excluding internal management 1:1s)." data-ko="2018년부터 사내 매니징 1:1을 제외하고 60명 이상과 300시간 이상 개인·조직 코칭 및 멘토링 진행">2018년부터 사내 매니징 1:1을 제외하고 60명 이상과 300시간 이상 개인·조직 코칭 및 멘토링 진행</p>
+                </div>
+            </div>
             <div class="cv-work-item">
                  <strong data-en="AI Creative Director, JYP Entertainment" data-ko="AI Creative Director, JYP Entertainment">AI Creative Director, JYP Entertainment</strong>
                 <span data-en="2024-06 - 2025-05" data-ko="2024-06 - 2025-05">2024-06 - 2025-05</span>
@@ -995,7 +1145,7 @@
                 </div>
             </div>
             <div class="cv-work-item">
-                 <strong data-en="CTO, Data Scientist, HomoMimicus" data-ko="CTO, Data Scientist, HomoMimicus">CTO, Data Scientist, HomoMimicus</strong>
+                 <strong data-en="CTO, Data Scientist, Mimicus" data-ko="CTO, Data Scientist, Mimicus">CTO, Data Scientist, Mimicus</strong>
                 <span data-en="2017-07 - 2022-04" data-ko="2017-07 - 2022-04">2017-07 - 2022-04</span>
                 <p data-en="[Led the development of machine learning search services and data infrastructure utilizing large datasets on AWS/GCP]" data-ko="[AWS/GCP를 활용해 대량의 데이터를 활용하는 머신러닝 검색서비스와 데이터 인프라 구축 리드]">Led the development of machine learning search services and data infrastructure utilizing large datasets on AWS/GCP</p>
                 <div class="cv-list-work"> <p data-en="Led the end-to-end (A-Z) development of a service recommending biomimicry ideas by collecting and analyzing tens of millions of NLP-related papers and patents. Designed, developed, and operated the global ML search service." data-ko="글로벌 머신러닝 검색서비스 설계/개발/운영. 자연에 관련된 수천만건의 논문, 특허 데이터를 수집하고 분석하여 자연모방 아이디어를 추천해주는 서비스 A-Z 리딩">Led the end-to-end (A-Z) development of a service recommending biomimicry ideas by collecting and analyzing tens of millions of NLP-related papers and patents. Designed, developed, and operated the global ML search service.</p>
@@ -1048,72 +1198,42 @@
             </div>
 
 
+            <h4><span data-en="Personal Project" data-ko="개인 프로젝트">개인 프로젝트</span></h4>
+            <div class="cv-work-item">
+                <strong data-en="<a href='https://github.com/UeberUeber/Weekly-AI-Prototypes' target='_blank' rel='noopener noreferrer'>Weekly AI Prototyping</a>" data-ko="<a href='https://github.com/UeberUeber/Weekly-AI-Prototypes' target='_blank' rel='noopener noreferrer'>Weekly AI Prototyping</a>"><a href="https://github.com/UeberUeber/Weekly-AI-Prototypes" target="_blank" rel="noopener noreferrer">Weekly AI Prototyping</a></strong>
+                <span data-en="2025-05 - Present" data-ko="2025-05 - 현재">2025-05 - 현재</span>
+                <div class="cv-list-work">
+                    <p data-en="Weekly project building and publishing prototypes with emerging AI tools—73 public prototypes as of Dec 2026 (35 games, 27 services, 11 art projects)." data-ko="매주 새로운 AI 기술을 활용해 프로토타입을 제작·공개. 2025년 5월부터 2026년 12월 기준 게임 35개, 서비스 27개, 아트 11개 등 총 73개 프로토타입 공개">매주 새로운 AI 기술을 활용해 프로토타입을 제작·공개. 2025년 5월부터 2026년 12월 기준 게임 35개, 서비스 27개, 아트 11개 등 총 73개 프로토타입 공개</p>
+                    <p data-en="Technologies used: Claude Code, Codex, Google Antigravity, Gemini API, React, Next.js, TypeScript, Python, Flask, Firebase, Google Cloud Run." data-ko="활용 기술: Claude Code, Codex, Google Antigravity, Gemini API, React, Next.js, TypeScript, Python, Flask, Firebase, Google Cloud Run">활용 기술: Claude Code, Codex, Google Antigravity, Gemini API, React, Next.js, TypeScript, Python, Flask, Firebase, Google Cloud Run</p>
+                </div>
+            </div>
+
             <h4><span data-en="Skills" data-ko="Skills">Skills</span></h4>
-             <div class="cv-skills"> <p data-en="<strong>AWS:</strong> EMR, S3, Lambda, API Gateway, RDS, DynamoDB, OpenSearch, Aurora, Redshift, Athena, EC2, VPC, Route53, Lightsail, SageMaker, Kinesis, Firehose" data-ko="AWS(EMR, S3, Lambda, Api gateway, RDS, DynamoDB, Opensearch, Aurora, Redshift, Athena, Ec2, VPC, Route53, Lightsail, SageMaker, Kinesis, Firehose)"><strong>AWS:</strong> EMR, S3, Lambda, API Gateway, RDS, DynamoDB, OpenSearch, Aurora, Redshift, Athena, EC2, VPC, Route53, Lightsail, SageMaker, Kinesis, Firehose</p>
-                <p data-en="<strong>GCP:</strong> BigQuery, Vertex AI, Compute Engine, Cloud Storage, Dataflow, Pub/Sub, Datastream" data-ko="GCP(Bigquery, Vertex AI, Compute Engine, Cloud Storage, Dataflow, Pub/Sub, Datastream)"><strong>GCP:</strong> BigQuery, Vertex AI, Compute Engine, Cloud Storage, Dataflow, Pub/Sub, Datastream</p>
-                <p data-en="<strong>Visualization Services:</strong> Tableau, Power BI, Data Studio, Looker, Quicksight, Superset, Metabase, Redash, Grafana, Kibana, OpenSearch Dashboards" data-ko="시각화 서비스(Tableau, Power BI, Data Studio, Looker, Quicksight, Superset, Metabase, Redash, Grafana, Kibana, Opensashboard)"><strong>Visualization Services:</strong> Tableau, Power BI, Data Studio, Looker, Quicksight, Superset, Metabase, Redash, Grafana, Kibana, OpenSearch Dashboards</p>
-                <p data-en="<strong>Others:</strong> Spark, Zeppelin, Jupyter notebook, Python, Fluentd, Hive, Elasticsearch, Google Analytics, Mixpanel, Hotjar, Hackle, Google Optimize" data-ko="기타 (Spark, Zeppelin, Jupyter notebook, Python, Fluentd, Hive, Elasticsearch, Google Analytics, Mixpanel, hotjar, hackle, Google Optimize)"><strong>Others:</strong> Spark, Zeppelin, Jupyter notebook, Python, Fluentd, Hive, Elasticsearch, Google Analytics, Mixpanel, Hotjar, Hackle, Google Optimize</p>
+             <div class="cv-skills">
+                <p data-en="<strong>Generative AI &amp; ML:</strong> LLM Agent, RAG, Prompt Engineering, LLM Evaluation &amp; Red-Teaming, ComfyUI, Runway, Midjourney, BERT, Vector Search, PyTorch, OpenCV" data-ko="<strong>생성형 AI · 머신러닝:</strong> LLM 에이전트 설계, RAG, 프롬프트 설계, LLM 평가·레드팀 테스트, ComfyUI, Runway, Midjourney, BERT, 벡터 검색, PyTorch, OpenCV"><strong>생성형 AI · 머신러닝:</strong> LLM 에이전트 설계, RAG, 프롬프트 설계, LLM 평가·레드팀 테스트, ComfyUI, Runway, Midjourney, BERT, 벡터 검색, PyTorch, OpenCV</p>
+                <p data-en="<strong>Creative Coding &amp; Sound:</strong> Processing, Max/MSP, TouchDesigner, Unity, Sound Design, Data Sonification" data-ko="<strong>크리에이티브 코딩 · 사운드:</strong> Processing, Max/MSP, TouchDesigner, Unity, 사운드 디자인, 데이터 청각화"><strong>크리에이티브 코딩 · 사운드:</strong> Processing, Max/MSP, TouchDesigner, Unity, 사운드 디자인, 데이터 청각화</p>
+                <p data-en="<strong>Languages, Web &amp; AI Coding Tools:</strong> Python, SQL, HiveQL, JavaScript, TypeScript, PHP, React, Next.js, Vite, Flask, Node.js, Firebase(Hosting, Cloud Functions, Firestore, Storage, Admin SDK), Supabase, Claude Code, Codex, Google Antigravity" data-ko="<strong>언어 · 웹 · AI 코딩 도구:</strong> Python, SQL, HiveQL, JavaScript, TypeScript, PHP, React, Next.js, Vite, Flask, Node.js, Firebase(Hosting, Cloud Functions, Firestore, Storage, Admin SDK), Supabase, Claude Code, Codex, Google Antigravity"><strong>언어 · 웹 · AI 코딩 도구:</strong> Python, SQL, HiveQL, JavaScript, TypeScript, PHP, React, Next.js, Vite, Flask, Node.js, Firebase(Hosting, Cloud Functions, Firestore, Storage, Admin SDK), Supabase, Claude Code, Codex, Google Antigravity</p>
+                <p data-en="<strong>AWS:</strong> EMR, S3, Lambda, API Gateway, RDS, DynamoDB, OpenSearch, Aurora, Redshift, Athena, EC2, VPC, Route 53, Lightsail, SageMaker, Kinesis, Firehose, Glue" data-ko="<strong>AWS:</strong> EMR, S3, Lambda, API Gateway, RDS, DynamoDB, OpenSearch, Aurora, Redshift, Athena, EC2, VPC, Route 53, Lightsail, SageMaker, Kinesis, Firehose, Glue"><strong>AWS:</strong> EMR, S3, Lambda, API Gateway, RDS, DynamoDB, OpenSearch, Aurora, Redshift, Athena, EC2, VPC, Route 53, Lightsail, SageMaker, Kinesis, Firehose, Glue</p>
+                <p data-en="<strong>GCP:</strong> Cloud Run, BigQuery, Vertex AI, AutoML, Compute Engine, Cloud Storage, Dataflow, Pub/Sub, Datastream" data-ko="<strong>GCP:</strong> Cloud Run, BigQuery, Vertex AI, AutoML, Compute Engine, Cloud Storage, Dataflow, Pub/Sub, Datastream"><strong>GCP:</strong> Cloud Run, BigQuery, Vertex AI, AutoML, Compute Engine, Cloud Storage, Dataflow, Pub/Sub, Datastream</p>
+                <p data-en="<strong>Data, Visualization &amp; Analytics:</strong> Spark, Zeppelin, Jupyter Notebook, Fluentd, Hive, Elasticsearch, Tableau, Power BI, Looker, QuickSight, Superset, Metabase, Redash, Grafana, Kibana, OpenSearch Dashboards, Google Analytics, Mixpanel, Hotjar, Hackle" data-ko="<strong>데이터 · 시각화 · 분석:</strong> Spark, Zeppelin, Jupyter Notebook, Fluentd, Hive, Elasticsearch, Tableau, Power BI, Looker, QuickSight, Superset, Metabase, Redash, Grafana, Kibana, OpenSearch Dashboards, Google Analytics, Mixpanel, Hotjar, Hackle"><strong>데이터 · 시각화 · 분석:</strong> Spark, Zeppelin, Jupyter Notebook, Fluentd, Hive, Elasticsearch, Tableau, Power BI, Looker, QuickSight, Superset, Metabase, Redash, Grafana, Kibana, OpenSearch Dashboards, Google Analytics, Mixpanel, Hotjar, Hackle</p>
             </div>
 
-            <h4><span data-en="Artistic Practice & Recognition" data-ko="Artistic Practice & Recognition">Artistic Practice & Recognition</span></h4>
-            <h5><span data-en="Residencies" data-ko="레지던시">레지던시</span></h5>
-            <div class="cv-list-art"> <p data-en="2021-2022, Daejeon Artience" data-ko="2021~2022, 대전아티언스">2021~2022, 대전아티언스</p>
-                <p data-en="2019, Incheon Art Platform 10th Cohort" data-ko="2019, 인천아트플랫폼 10기">2019, 인천아트플랫폼 10기</p>
-                <p data-en="2019, Asia Culture Center (ACC) First Half" data-ko="2019, 국립아시아문화전당(ACC) 상반기">2019, 국립아시아문화전당(ACC) 상반기</p>
-                <p data-en="2018, Art Center Nabi - Creative Mentoring Program for Young Professionals" data-ko="2018, Art Center Nabi - Creative Mentoring Program for Young Professionals">2018, Art Center Nabi - Creative Mentoring Program for Young Professionals</p>
-            </div>
-             <h5><span data-en="Exhibitions" data-ko="전시">전시</span></h5>
+            <h4><span data-en="Hackathons &amp; Recognition" data-ko="수상 및 선정">수상 및 선정</span></h4>
             <div class="cv-list-art">
-                <p data-en="2024, 《Shining City, Dark Ecstasy》, Seoul Museum of Art (SeMA), Seoul" data-ko="2024, 《빛나는 도시, 어두운 황홀경》, 서울시립미술관, 서울">2024, 《빛나는 도시, 어두운 황홀경》, 서울시립미술관, 서울</p>
-                <p data-en="2024, 《FuturaCanvas》, Cave House, Seoul" data-ko="2024, 《FuturaCanvas》, 케이브하우스, 서울">2024, 《FuturaCanvas》, 케이브하우스, 서울</p>
-                <p data-en="2023, 《TABULA RASA》, Mullae Art Space, Seoul" data-ko="2023, 《깨끗한 석판》, 문래예술공장, 서울">2023, 《깨끗한 석판》, 문래예술공장, 서울</p>
-                <p data-en="2022, 《Artience Daejeon》, Daejeon Artist House, Daejeon" data-ko="2022, 《아티언스 대전》, 대전예술가의집, 대전">2022, 《아티언스 대전》, 대전예술가의집, 대전</p>
-                <p data-en="2022, 《Urban Resonance》, National Museum of Modern and Contemporary Art (MMCA), Cheongju" data-ko="2022, 《도시공명》, 국립현대미술관, 청주">2022, 《도시공명》, 국립현대미술관, 청주</p>
-                <p data-en="2022, 《Noise Walk》, Seoul City Hall Sound Gallery, Seoul" data-ko="2022, 《소음산책》, 서울시청 소리갤러리, 서울">2022, 《소음산책》, 서울시청 소리갤러리, 서울</p>
-                <p data-en="2021, 《Museum Evolves》, Yangpyeong Art Museum, Gyeonggi-do" data-ko="2021, 《미술관은 진화한다》, 양평군립미술관, 경기도">2021, 《미술관은 진화한다》, 양평군립미술관, 경기도</p>
-                <p data-en="2021, 《Refrigerator Illusion》, Asia Culture Center (ACC), Gwangju" data-ko="2021, 《냉장고 환상》, 국립아시아문화전당, 광주">2021, 《냉장고 환상》, 국립아시아문화전당, 광주</p>
-                <p data-en="2021, 《Urban Regeneration Device #2: Radiophonic Orchestration》, Space TYPE, Seoul" data-ko="2021, 《도시재생장치#2 : Radiophonic Orchestration》, 공간TYPE, 서울">2021, 《도시재생장치#2 : Radiophonic Orchestration》, 공간TYPE, 서울</p>
-                <p data-en="2020, 《ASEAN Street Food: Hororok Chapchap Omulomul》, ASEAN Culture House, Busan" data-ko="2020, 《아세안 거리음식 : 호로록 챱챱 오물오물》, 아세안문화원, 부산">2020, 《아세안 거리음식 : 호로록 챱챱 오물오물》, 아세안문화원, 부산</p>
-                <p data-en="2020, 《Follow, Flow, Feed》, Arko Art Center, Seoul" data-ko="2020, 《내가 사는 피드》, 아르코미술관, 서울">2020, 《내가 사는 피드》, 아르코미술관, 서울</p>
-                <p data-en="2019, 《#HackingFood》, Asia Culture Center (ACC), Gwangju" data-ko="2019, 《#해킹푸드》, 국립아시아문화전당, 광주">2019, 《#해킹푸드》, 국립아시아문화전당, 광주</p>
-                <p data-en="2019, 《ACT festival Food Hack》, Asia Culture Center (ACC), Gwangju" data-ko="2019, 《ACT festival Food Hack》, 국립아시아문화전당, 광주">2019, 《ACT festival Food Hack》, 국립아시아문화전당, 광주</p>
-                <p data-en="2019, 《web-retro》 Seoul Museum of Art Buk-Seoul Museum of Art, Seoul, Participated as a web art restoration programmer" data-ko="2019, 《web-retro》 서울시립 북서울미술관, 서울, 웹아트 복원 프로그래머로 참여">2019, 《web-retro》 서울시립 북서울미술관, 서울, 웹아트 복원 프로그래머로 참여</p>
-                <p data-en="2018, 《Gwangju Media Art Festival: Algorithm Society》, Asia Culture Center (ACC), Gwangju" data-ko="2018, 《광주 미디어아트 페스티벌 : 알고리즘 소사이어티》, 국립아시아문화전당, 광주">2018, 《광주 미디어아트 페스티벌 : 알고리즘 소사이어티》, 국립아시아문화전당, 광주</p>
-                <p data-en="2018, 《A.I.MAGINE》, Urban Data Science Lab, Seoul" data-ko="2018, 《A.I.MAGINE》, 도시데이터사이언스연구소, 서울">2018, 《A.I.MAGINE》, 도시데이터사이언스연구소, 서울</p>
-                <p data-en="2018, 《Play, This Creative Imagine, Play》, Korea Creative Content Agency, Seoul" data-ko="2018, 《놀이, 이토록 창의로운 Imagine, Play》, 콘텐츠진흥원, 서울">2018, 《놀이, 이토록 창의로운 Imagine, Play》, 콘텐츠진흥원, 서울</p>
-                <p data-en="2017, 《Neotopia: Data and Humanity》, Art Center Nabi Tajakmadang, Seoul" data-ko="2017, 《Neotopia: Data and Humanity》, 아트센터 나비 타작마당, 서울">2017, 《Neotopia: Data and Humanity》, 아트센터 나비 타작마당, 서울</p>
-                <p data-en="2017, 《Things to Hear Before Sound》, NCGallery, Gyeonggi-do" data-ko="2017, 《소리가 나기 전에 들을 것》, NCGallery, 경기도">2017, 《소리가 나기 전에 들을 것》, NCGallery, 경기도</p>
-                <p data-en="2015, 《AfreecaTV Broadcasting Data Visualization》, COEX, Seoul" data-ko="2015, 《AfreecaTV Broadcasting Data Visualization》, COEX, 서울">2015, 《AfreecaTV Broadcasting Data Visualization》, COEX, 서울</p>
+                <p data-en="2026, Codex Impact Workshop Hackathon, Field Implementation Award (one of 3 winning teams)" data-ko="2026, Codex Impact Workshop 해커톤, 실행전환상 (수상 3팀 중 하나)">2026, Codex Impact Workshop 해커톤, 실행전환상 (수상 3팀 중 하나)</p>
+                <p data-en="2026, KRAFTON AI R&amp;D Hackathon, Finalist (Top 10%)" data-ko="2026, 크래프톤 AI R&amp;D 해커톤, 본선 진출 (상위 10%)">2026, 크래프톤 AI R&amp;D 해커톤, 본선 진출 (상위 10%)</p>
             </div>
-             <h5><span data-en="Performances" data-ko="공연">공연</span></h5>
+
+            <h4><span data-en="Publications &amp; Patents" data-ko="논문 및 특허">논문 및 특허</span></h4>
             <div class="cv-list-art">
-                <p data-en="2022, 《Radio Shower》, Windmill, Seoul" data-ko="2022, 《Radio Shower》, 윈드밀, 서울">2022, 《Radio Shower》, 윈드밀, 서울</p>
-                <p data-en="2020, 《Site-Specific Performance Project》, Incheon Art Platform, Incheon" data-ko="2020, 《장소특정형 공연 프로젝트》, 인천아트플랫폼, 인천">2020, 《장소특정형 공연 프로젝트》, 인천아트플랫폼, 인천</p>
-                <p data-en="2020, 《Open Media Art Festival》, Oil Tank Culture Park, Seoul" data-ko="2020, 《Open Media Art Festival》, 문화비축기지, 서울">2020, 《Open Media Art Festival》, 문화비축기지, 서울</p>
-                <p data-en="2020, 《United Movement: Our Sound, Our Era's Movement》, Kim Swoo Geun Foundation Underground Theater, Seoul" data-ko="2020, 《연합운동 聯合運動: 우리 소리, 우리 시대의 몸짓》, 김수근 문화재단 지하극장, 서울">2020, 《연합운동 聯合運動: 우리 소리, 우리 시대의 몸짓》, 김수근 문화재단 지하극장, 서울</p>
-                <p data-en="2020, 《B39 PRECTX SHOWCASE》, Bucheon Art Bunker B39, Gyeonggi-do" data-ko="2020, 《B39 PRECTX SHOWCASE》, 부천아트벙커, 경기도">2020, 《B39 PRECTX SHOWCASE》, 부천아트벙커, 경기도</p>
-                <p data-en="2020, 《Real Time Art》, Post Territory Ujeongguk, Seoul" data-ko="2020, 《Real Time Art》, 탈영역우정국, 서울">2020, 《Real Time Art》, 탈영역우정국, 서울</p>
-                <p data-en="2019, 《Data Pulse : Incheon》, Incheon Art Platform, Incheon" data-ko="2019, 《Data Pulse : Incheon》, 인천아트플랫폼, 인천">2019, 《Data Pulse : Incheon》, 인천아트플랫폼, 인천</p>
-                <p data-en="2018, 《A.I.MAGINE》, Urban Data Science Lab, Seoul" data-ko="2018, 《A.I.MAGINE》, 도시데이터사이언스연구소, 서울">2018, 《A.I.MAGINE》, 도시데이터사이언스연구소, 서울</p>
-                <p data-en="2018, 《zer01ne day creator camp》, zer01ne, Seoul" data-ko="2018, 《zer01ne day creator camp》, zer01ne, 서울">2018, 《zer01ne day creator camp》, zer01ne, 서울</p>
-                <p data-en="2018, 《Seoul International Digital Festival》, DDP, Seoul" data-ko="2018, 《Seoul International Digital Festival》, DDP, 서울">2018, 《Seoul International Digital Festival》, DDP, 서울</p>
-                <p data-en="2017, 《DigiLog 2016 4Q chosun》, Alley Sound, Seoul" data-ko="2017, 《DigiLog 2016 4Q chosun》, Alley Sound, 서울">2017, 《DigiLog 2016 4Q chosun》, Alley Sound, 서울</p>
-                 </div>
-             <h5><span data-en="Awards" data-ko="수상">수상</span></h5>
-            <div class="cv-list-art"> <p data-en="2024, Hyundai Motor Chung Mong-Koo Foundation ONSO MEDIA CONTEST, Honorable Mention" data-ko="2024, 현대차 정몽구 재단 ONSO MEDIA CONTEST, 입선">2024, 현대차 정몽구 재단 ONSO MEDIA CONTEST, 입선</p>
-                <p data-en="2024, Seoul City Hall Soul Lounge Media Art Competition, Winner (Solo Exhibition Award)" data-ko="2024, 서울시청 소울라운지 미디어아트 공모전, 수상, 개인전">2024, 서울시청 소울라운지 미디어아트 공모전, 수상, 개인전</p>
-            </div>
-            <h5><span data-en="Collections" data-ko="소장">소장</span></h5>
-            <div class="cv-list-art"> <p data-en="2020, Seoul Youth Arts Center (SAPY) Collection" data-ko="2020, 청년예술청(SAPY) 작품 소장">2020, 청년예술청(SAPY) 작품 소장</p>
-            </div>
-            <h5><span data-en="Composition" data-ko="작곡">작곡</span></h5>
-            <div class="cv-list-art"> <p data-en="2018, Seo Hyun-suk 《Lost Voyage》 documentary insert music - 《The Musical Score of City : Jongno》" data-ko="2018, 서현석 《잃어버린 항해》 다큐멘터리 삽입 음악 중 《The Musical Score of City : Jongno》">2018, 서현석 《잃어버린 항해》 다큐멘터리 삽입 음악 중 《The Musical Score of City : Jongno》</p>
-                 <p data-en="2017, Seo Hyun-suk 《Fantasy City》 documentary insert music - 《neoplasia》" data-ko="2017, 서현석 《환상도시》 다큐멘터리 삽입 음악 중 《neoplasia》">2017, 서현석 《환상도시》 다큐멘터리 삽입 음악 중 《neoplasia》</p>
+                <p data-en="<strong>Paper:</strong> Design and Implementation of the Concealment Detecting System of Social Issues using News Articles and Search Word Rankings | KIISE Conference Proceedings, Dec 2014" data-ko="<strong>논문:</strong> Design and Implementation of the Concealment Detecting System of Social Issues using News Articles and Search Word Rankings | 한국정보과학회 학술발표논문집, 2014.12"><strong>논문:</strong> Design and Implementation of the Concealment Detecting System of Social Issues using News Articles and Search Word Rankings | 한국정보과학회 학술발표논문집, 2014.12</p>
+                <p data-en="<strong>Patent:</strong> Multi-dimensional knowledge searching method and system for expert systems | KR 1020190004445" data-ko="<strong>특허:</strong> Multi-dimensional knowledge searching method and system for expert systems | KR 1020190004445"><strong>특허:</strong> Multi-dimensional knowledge searching method and system for expert systems | KR 1020190004445</p>
+                <p data-en="<strong>Patent:</strong> The method and judgement apparatus for detecting concealment of social issue | KR 1020140122944" data-ko="<strong>특허:</strong> The method and judgement apparatus for detecting concealment of social issue | KR 1020140122944"><strong>특허:</strong> The method and judgement apparatus for detecting concealment of social issue | KR 1020140122944</p>
             </div>
 
-
-            <h4><span data-en="Education" data-ko="Education">Education</span></h4>
-            <p data-en="Soongsil University, BS in Computer Science, 2008 - 2015" data-ko="숭실대학교, 컴퓨터학부 학사, 2008 - 2015">Soongsil University, BS in Computer Science, 2008 - 2015</p>
+            <h4><span data-en="Education" data-ko="학력">학력</span></h4>
+            <p data-en="Soongsil University, BS in Computer Science, 2008 - 2015" data-ko="숭실대학교, 컴퓨터학부 학사, 2008 - 2015">숭실대학교, 컴퓨터학부 학사, 2008 - 2015</p>
+            </div>
 
         </div>
     </section>
@@ -1136,7 +1256,7 @@
     </section>
 
     <footer class="footer">
-        <p>© 2025 Minje Jeon. All rights reserved.</p>
+        <p>© 2026 Minje Jeon. All rights reserved.</p>
     </footer>
 
     <script>
@@ -1354,7 +1474,7 @@
 
             // Ensure footer text is English initially (or dynamically set if needed)
             if (footerText) {
-                footerText.textContent = "© 2025 Minje Jeon. All rights reserved.";
+                footerText.textContent = "© 2026 Minje Jeon. All rights reserved.";
             }
         });
 
@@ -1406,6 +1526,26 @@
         // 상단 메뉴 클릭
         document.querySelectorAll('#nav-links a').forEach(link => {
             link.addEventListener('click', () => track('nav_click', { section: (link.getAttribute('href') || '').replace('#', '') }));
+        });
+
+        // CV 탭 전환 (Artist CV / Tech & Career)
+        const cvTabs = document.querySelectorAll('.cv-tab');
+        const cvPanels = document.querySelectorAll('.cv-panel');
+        cvTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.tab;
+                cvTabs.forEach(t => {
+                    const isActive = t.dataset.tab === target;
+                    t.classList.toggle('active', isActive);
+                    t.setAttribute('aria-selected', String(isActive));
+                });
+                cvPanels.forEach(panel => {
+                    const isActive = panel.id === `cv-panel-${target}`;
+                    panel.classList.toggle('active', isActive);
+                    panel.hidden = !isActive;
+                });
+                track('cv_tab_switch', { tab: target });
+            });
         });
     </script>
 </body>
