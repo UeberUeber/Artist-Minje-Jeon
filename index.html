@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"> <!-- 본문 기본 언어는 한국어. ENG 버튼을 누르면 JavaScript가 en으로 바꿈 -->
+<html lang="ko"> <!-- 정적 HTML 기본값은 한국어이며, 로드 즉시 JavaScript가 ?lang 파라미터·브라우저 언어에 맞춰 전환함 -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1396,8 +1396,30 @@
         // Get the footer paragraph
         const footerText = document.querySelector('.footer p');
 
-        // 기본 언어: HTML 본문과 같은 한국어 (Default language matches the Korean HTML body)
-        let currentLang = 'ko';
+        // 초기 언어 결정: 1순위 URL ?lang=en|ko, 2순위 브라우저 선호 언어(ko* → 한국어, 그 외 → 영어)
+        function resolveInitialLang() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const queryLang = (params.get('lang') || '').trim().toLowerCase();
+                if (queryLang === 'en' || queryLang.startsWith('en-')) return 'en';
+                if (queryLang === 'ko' || queryLang.startsWith('ko-')) return 'ko';
+            } catch (e) {
+                // URL 쿼리 파싱 실패 시 브라우저 언어 감지로 폴백
+            }
+
+            const candidates = [
+                ...(Array.isArray(navigator.languages) ? navigator.languages : []),
+                navigator.language,
+                navigator.userLanguage
+            ];
+            const primaryLang = (candidates.find(l => typeof l === 'string' && l.trim().length > 0) || '')
+                .trim()
+                .toLowerCase();
+
+            return primaryLang.startsWith('ko') ? 'ko' : 'en';
+        }
+
+        let currentLang = resolveInitialLang();
 
         // Video URLs for the fourth work (수정: ?si=... 매개변수 복원)
         const videoUrls = {
@@ -1443,6 +1465,11 @@
             // HTML lang 속성 업데이트 (Update HTML lang attribute)
             document.documentElement.lang = lang;
 
+            // 브라우저 탭 제목 우선 언어 업데이트 (한·영 검색 키워드는 모두 유지)
+            document.title = lang === 'en'
+                ? 'Minje Jeon | Media Artist | 전민제 | 미디어 아티스트'
+                : '전민제 | 미디어 아티스트 | Minje Jeon | Media Artist';
+
             // Update the video source for the fourth work
             if (work4VideoIframe) {
                 // Set src only if it's not already set to the correct URL (prevents reload on ENG -> ENG)
@@ -1453,6 +1480,9 @@
                 }
             }
         }
+
+        // 외부 리소스(YouTube iframe 등)의 window.load를 기다리지 않고 DOM 파싱 즉시 초기 언어 반영
+        updateContent(currentLang);
 
 
         // Language toggle click event
@@ -1592,10 +1622,6 @@
                     }
                 }
             });
-
-            // 초기 언어 설정 적용 (Apply initial language setting)
-            // '도시의 악보들' iframe src도 여기서 설정됨
-            updateContent(currentLang); 
 
             // Ensure footer text is English initially (or dynamically set if needed)
             if (footerText) {
